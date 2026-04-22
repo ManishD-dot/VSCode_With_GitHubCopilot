@@ -1,0 +1,5 @@
+Create a complete task manager web application with the ability to add, delete, and mark tasks as completed. Include modern CSS styling and make it responsive. Use semantic HTML and ensure it's accessible. Separate markup, styles, and scripts into their own files.
+Add a filter system with buttons to show all tasks, only completed tasks, or only pending tasks. Update the styling to match the existing design.
+Add input validation to prevent adding empty tasks and trim whitespace from task text. (From  inline chat  Ctrl + I)
+Add a dark mode toggle button to the task manager.
+Review my full project

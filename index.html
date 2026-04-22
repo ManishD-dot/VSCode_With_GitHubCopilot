@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern task manager application to organize and track your daily tasks.">
+    <title>Task Manager - Organize Your Day</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header role="banner">
+            <div class="header-top">
+                <div>
+                    <h1>Task Manager</h1>
+                    <p class="subtitle">Organize and manage your daily tasks</p>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <main role="main">
+            <!-- Task Input Section -->
+            <section aria-labelledby="add-task-heading">
+                <h2 id="add-task-heading" class="sr-only">Add New Task</h2>
+                <form id="task-form" class="task-input-section">
+                    <div class="input-group">
+                        <label for="task-input" class="sr-only">Enter a new task</label>
+                        <input
+                            type="text"
+                            id="task-input"
+                            class="task-input"
+                            placeholder="Add a new task..."
+                            aria-placeholder="Enter task description"
+                            maxlength="100"
+                            required
+                        >
+                        <button type="submit" class="btn btn-primary" aria-label="Add new task">
+                            <span class="btn-icon">+</span>
+                            <span class="btn-text">Add Task</span>
+                        </button>
+                    </div>
+                    <div class="char-count" aria-live="polite" aria-atomic="true">
+                        <span id="char-count">0</span>/100
+                    </div>
+                </form>
+            </section>
+
+            <!-- Filter Section -->
+            <section aria-labelledby="filter-heading" class="filter-section">
+                <h2 id="filter-heading" class="sr-only">Filter Tasks</h2>
+                <div class="filter-buttons" role="group" aria-label="Task filter options">
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">
+                        All
+                    </button>
+                    <button class="filter-btn" data-filter="active" aria-pressed="false">
+                        Active
+                    </button>
+                    <button class="filter-btn" data-filter="completed" aria-pressed="false">
+                        Completed
+                    </button>
+                </div>
+            </section>
+
+            <!-- Task Stats Section -->
+            <section aria-labelledby="stats-heading" class="stats-section">
+                <h2 id="stats-heading" class="sr-only">Task Statistics</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <span class="stat-label">Total</span>
+                        <span id="total-count" class="stat-value" aria-label="Total tasks">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Active</span>
+                        <span id="active-count" class="stat-value" aria-label="Active tasks">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Completed</span>
+                        <span id="completed-count" class="stat-value" aria-label="Completed tasks">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task List Section -->
+            <section aria-labelledby="tasks-heading">
+                <h2 id="tasks-heading" class="sr-only">Task List</h2>
+                <ul id="task-list" class="task-list" role="list" aria-live="polite" aria-label="Your tasks">
+                    <li class="empty-state" role="status" aria-live="polite">
+                        <p>No tasks yet. Add one to get started!</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Clear Completed Section -->
+            <section class="action-section" aria-labelledby="actions-heading">
+                <h2 id="actions-heading" class="sr-only">Task Actions</h2>
+                <button id="clear-btn" class="btn btn-danger" aria-label="Delete all completed tasks" style="display: none;">
+                    Clear Completed
+                </button>
+            </section>
+        </main>
+
+        <footer role="contentinfo">
+            <p>&copy; 2026 Task Manager. Stay organized and productive.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
